@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Guides | Shivtrix Computer Service Center</title><link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#050a14" />
+  <link rel="stylesheet" href="style.css" /></head>
+<body>  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="Shivtrix Computer Service Center - Home">
+        <span class="logo-mark"><img class="logo-still" src="logo.png" alt="Shivtrix logo" width="46" height="46" /><img class="logo-anim" src="logo-anim.webp" alt="" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async" /></span><span class="logo-text"><strong>Shiv<em>Trix</em></strong><small>Computer Service Center</small></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Guides</a></li>
+          <li><a href="helpdesk.html">Helpdesk</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn-quote" href="helpdesk.html"><span class="q-long">Request&nbsp;</span>Quote</a>
+        <button class="mobile-btn" id="mobileBtn" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+      </div>
+    </div>
+  </header><main class="section guides-page">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span style="color:var(--text-main);">Guides</span></div>
+      <div class="sys-status" style="margin-top:0; margin-bottom:12px;">ALL SYSTEMS OPERATIONAL // NEW KENDA 713342</div>
+      <h1 class="hero-title" style="font-size: clamp(2.1rem, 4vw, 3.2rem);">Technical <span class="cyan">Guides</span></h1>
+      <p class="hero-sub">Practical how-to guides from the Shivtrix team on CCTV, networking, PCs and data safety. Guides are PIN-protected. Unlock once and read them all.</p>
+      <div class="hero-btns">
+        <a class="btn-cyan" href="#guideList">Browse Guides</a>
+        <a class="btn-outline" href="#customGuide">Request Custom Guide</a>
+      </div>
+
+      <section class="lock-panel" id="lockPanel" aria-labelledby="lockTitle">
+        <div class="lock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div class="lock-body">
+          <h2 id="lockTitle">Guides are locked</h2>
+          <p>Enter the 4-digit PIN to unlock. The PIN is the <strong>current Indian time (IST)</strong> in 24-hour format, <span class="mono">HHMM</span>. Example: 2:05 PM = <span class="mono">1405</span>. It changes every minute, and 1 minute before or after is accepted.</p>
+          <form id="pinForm" autocomplete="off">
+            <label class="sr-only" for="pinInput">PIN</label>
+            <input id="pinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="&bull;&bull;&bull;&bull;" autocomplete="off" />
+            <button type="submit" class="btn-cyan">Unlock</button>
+          </form>
+          <p class="pin-msg" id="pinMsg" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="guide-toolbar" id="guideToolbar" hidden>
+        <span class="unlock-badge">UNLOCKED</span>
+        <input type="search" id="guideFilter" class="search-bar" placeholder="Search guides: CCTV, Wi-Fi, backup, password..." aria-label="Search guides" />
+        <button type="button" class="btn-outline" id="relockBtn">Lock Again</button>
+      </div>
+
+      <div class="guide-grid" id="guideList"></div>
+      <p id="guideEmpty" class="guide-empty" hidden>No matching guide found.</p>
+
+      <section class="custom-guide" id="customGuide">
+        <div>
+          <div class="eyebrow">CUSTOM GUIDE</div>
+          <h2 class="section-heading" style="font-size:1.6rem;">Need a guide for your own setup?</h2>
+          <p class="section-sub">Tell us the topic, such as your CCTV model, office network or backup plan, and we will prepare a guide for you.</p>
+        </div>
+        <div class="cg-form">
+          <div class="field"><label for="cgTopic">Guide topic *</label><input type="text" id="cgTopic" maxlength="200" placeholder="e.g. Set up mobile view for my DVR" /></div>
+          <div class="field"><label for="cgName">Your name</label><input type="text" id="cgName" maxlength="80" placeholder="Optional" autocomplete="name" /></div>
+          <div class="action-row">
+            <button type="button" class="btn-cyan" id="cgWa">Request Custom Guide &rarr;</button>
+            <button type="button" class="btn-outline" id="cgMail">Send by Email</button>
+          </div>
+          <p class="pin-msg" id="cgMsg" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="reader-overlay" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-card">
+      <div class="reader-bar">
+        <div><h2 id="readerTitle"></h2><div class="reader-meta" id="readerMeta"></div></div>
+        <button type="button" class="reader-x" id="readerClose" aria-label="Close guide">&times;</button>
+      </div>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-actions">
+        <button type="button" class="btn-cyan" id="readerPrint">Print / Save as PDF</button>
+        <button type="button" class="btn-outline" id="readerCopy">Copy Text</button>
+        <button type="button" class="btn-outline" id="readerWa">Share on WhatsApp</button>
+      </div>
+    </div>
+  </div>  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" style="margin-bottom: 14px;">
+            <span class="logo-mark"><img class="logo-still" src="logo.png" alt="Shivtrix logo" width="46" height="46" /><img class="logo-anim" src="logo-anim.webp" alt="" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async" /></span><span class="logo-text"><strong>Shiv<em>Trix</em></strong><small>Computer Service Center</small></span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 46ch;">
+            Address: Shivtrix Computer Service Center, Old Hotel NeelKamal, Raniganj - Suri Rd, near Shubham Travels, Asansol, New Kenda, West Bengal 713342
+          </p>
+          <div class="sys-status">ALL SYSTEMS OPERATIONAL // NEW KENDA 713342</div>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Guides</a></li>
+            <li><a href="helpdesk.html">Helpdesk &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Legal</h4>
+          <ul class="contact-list">
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="ct">Shivtrix Computer Service Center, Old Hotel NeelKamal, Raniganj - Suri Rd, near Shubham Travels, Asansol, New Kenda, West Bengal 713342</span></li>
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="ct"><a href="mailto:shivtrix.co.in@gmail.com">shivtrix.co.in@gmail.com</a></span></li>
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span class="ct">Helpdesk: <a href="mailto:helpdesk.shivtrix.co.in@gmail.com">helpdesk.shivtrix.co.in@gmail.com</a></span></li>
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="ct"><a href="tel:+918424008055">+91 84240 08055</a></span></li>
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="ct"><a href="https://wa.me/918424008055" target="_blank" rel="noopener">Chat on WhatsApp</a></span></li>
+            <li><span class="ci"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="ct"><a href="legal.html">Privacy &amp; Terms</a></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Shivtrix Enterprises. All rights reserved.</span>
+        <span class="mono">ALL SYSTEMS OPERATIONAL // NEW KENDA 713342</span>
+      </div>
+    </div>
+  </footer><script src="script.js"></script>
+  <script src="guides-data.js"></script>
+  <script src="guides.js"></script></body></html>

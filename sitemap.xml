@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/</loc>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/services.html</loc>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/helpdesk.html</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/about.html</loc>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/contact.html</loc>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/portfolio.html</loc>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://helpdesk-shivtrix-co-in.workers.dev/blog.html</loc>
+    <priority>0.60</priority>
+  </url>
+</urlset>
