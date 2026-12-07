@@ -38,7 +38,7 @@ jobs:
             --exclude='package.json' --exclude='package-lock.json' \
             --exclude='ecosystem.config.js' --exclude='*.md' \
             ./ _site/
-          echo "" > _site/CNAME
+          echo "shivtrix.co.in" > _site/CNAME
           touch _site/.nojekyll
 
       - name: Upload artifact
